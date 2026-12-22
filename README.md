@@ -4,6 +4,8 @@ University College London · Michel Tsamados and Weibin Chen
 
 A ten-week Jupyter Book course on satellite imagery, sea ice, ocean altimetry and machine learning. Start with [Colab setup](book/week01/01-preparation.ipynb), browse the [curriculum](book/_toc.yml) or read the [project ideas](book/week10/01-projects.ipynb).
 
+**[Read the course online](https://cpomucl.github.io/GEOL0069-AI4EO-Book/)** · [Weekly materials](https://cpomucl.github.io/GEOL0069-AI4EO-Book/intro.html#resources)
+
 ## Review the current book
 
 Open [Course book builds](https://github.com/CPOMUCL/GEOL0069-AI4EO-Book/actions/workflows/book.yml), select the latest successful run on `main` and download **GEOL0069-preview** under **Artifacts**. Extract the ZIP and open `intro.html`. You can read the lessons without installing Python. The preview stays available for 14 days. A new build creates a fresh preview.
@@ -14,9 +16,9 @@ Start with the [editing guide](CONTRIBUTING.md#first-edit). It includes a prompt
 
 ## Use the book
 
-Download the weekly ZIP once from any lesson in that week. Extract it, read `START-HERE.txt` and upload the extracted folder to your own Drive. Open the numbered notebooks there with Colab. The **Week materials** link opens the shared folder for individual files and additional data. Adjust example paths before running cells and keep your results in Drive.
+Select **Week materials** on a lesson page to open that week’s Google Drive folder. Save copies of the notebook and required data in your own Drive before starting a practical. Adjust example paths before running cells and keep your results in Drive.
 
-The ZIPs contain teaching samples. Some exercises depend on previous work, live services or further data. The Week 8 sea level lesson requires `all_data_20.csv`, which was unavailable in the shared folder.
+Some exercises depend on previous work, live services or further data. The Week 8 sea level lesson requires `all_data_20.csv`, which was unavailable in the shared folder.
 
 ## Build and preview locally
 

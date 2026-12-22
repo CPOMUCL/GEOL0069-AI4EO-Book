@@ -39,11 +39,14 @@ for name in ["intro", "references", "search", *lessons]:
             expected = week["download"] if week["remote"] else "../" + week["download"]
             assert link["href"] == expected, name
             count += 1
+        else:
+            assert not page.select_one(".week-download"), name
 
 home = BeautifulSoup((html / "intro.html").read_text(), "html.parser")
 for week in context["weeks"]:
     url = week["download"]
     if not url:
+        assert home.select_one(f'.folders a[href="{week["materials"]}"]'), week["key"]
         continue
     assert home.select_one(f'.folders a[download][href="{url}"]')
     if week["remote"]:

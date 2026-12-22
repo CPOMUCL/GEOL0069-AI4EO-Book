@@ -61,9 +61,6 @@
    <div class="eyebrow"><a href="{% if not home %}{{ pathto('intro') }}{% endif %}#{{ lesson.week.key }}">Week {{ lesson.week.number }}</a> / {{ lesson.week.name }}</div>
    <h1>{{ lesson.title }}</h1>
    {% set w = lesson.week %}
-   {% if not w.download and pagename == start %}
-   <p class="data-notice">This preview includes the student instructions below. Weekly ZIPs are available in the full build. Here you can browse the shared materials and review each notebook.</p>
-   {% endif %}
    <div class="lesson-tools">
     <a href="{{ w.materials }}" class="week-materials" target="_blank" rel="noopener">{{ icon('folder-open') }} Week materials</a>
     {% if w.download %}
@@ -75,8 +72,8 @@
     <p>{{ 'All ' ~ w.chapters|length ~ ' notebooks for this week' if w.chapters|length > 1 else 'The project notebook' }} and supporting files. {{ w.note }}</p>
     <p>Unzip once and upload the extracted folder to your own Drive. Start with START-HERE.txt.</p>
    </details>
-   {% if pagename == 'week08/02-sea-level' %}<p class="data-notice">This exercise requires <code>all_data_20.csv</code>. It is missing from the shared materials and the ZIP.</p>{% endif %}
    {% endif %}
+   {% if pagename == 'week08/02-sea-level' %}<p class="data-notice">This exercise requires <code>all_data_20.csv</code>. The file is currently missing from the shared folder. You can still read the worked example.</p>{% endif %}
    {% endif %}
    <article class="bd-article {{ 'lesson' if lesson }}">{% if pagename == 'search' %}
     <h1>Search the course</h1>

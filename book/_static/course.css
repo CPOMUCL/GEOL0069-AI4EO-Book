@@ -123,9 +123,9 @@ summary::-webkit-details-marker{display:none}
 .paper .eyebrow a{text-decoration:none}
 .paper h1{font-size:clamp(2.1rem,3.2vw,3rem);margin:13px 0 23px;line-height:1.12}
 .lesson-tools{gap:10px;flex-wrap:wrap}
-.lesson-tools .week-download{background:var(--aqua);color:#002533;border-color:transparent}
-.lesson-tools .week-download i{color:inherit}
-.lesson-tools .week-download:hover{background:#85f9df}
+.lesson-tools .week-materials:only-child,.lesson-tools .week-download{background:var(--aqua);color:#002533;border-color:transparent}
+.lesson-tools .week-materials:only-child i,.lesson-tools .week-download i{color:inherit}
+.lesson-tools .week-materials:only-child:hover,.lesson-tools .week-download:hover{background:#85f9df}
 .help{color:var(--sub);margin:12px 0 0}
 .help summary{display:inline-flex;font-size:.89rem;padding:6px 0;font-weight:500}
 .help p{padding:6px 0}

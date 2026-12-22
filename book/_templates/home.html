@@ -49,7 +49,7 @@
  {% if weeks[0].download %}
  <p>Download one ZIP per week with the notebooks, teaching materials and sample data. Each lesson also links to the shared folder for additional files.</p>
  {% else %}
- <p>This preview links to the shared Drive folders. The student edition also offers a ZIP for each week.</p>
+ <p>Choose a week to open its Google Drive folder. You can also select Week materials at the top of a lesson.</p>
  {% endif %}
  <div class="folders">
  {% for w in weeks %}
@@ -71,8 +71,13 @@
  <a class="guide" href="{{ pathto(start) }}">Read the setup guide</a>
  </div>
  {% else %}
- <div><h2>Reviewing the course</h2>
- <p>Choose a lesson in the curriculum to read the current version. To suggest changes, edit the matching notebook in the course source folder. The Drive folders contain teaching examples and may include earlier notebooks.</p>
+ <div><h2>Working in your own Drive</h2>
+ <ol>
+  <li>Open the shared folder for your week. Select the notebook and any data files you need.</li>
+  <li>Save your own copies in Google Drive. Keep the data files together and check the paths in your notebook.</li>
+  <li>Open your notebook with Google Colaboratory. Save your results to your own folder.</li>
+ </ol>
+ <a class="guide" href="{{ pathto(start) }}">Read the setup guide</a>
  </div>
  {% endif %}
 </div></section>

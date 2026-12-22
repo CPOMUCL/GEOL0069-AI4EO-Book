@@ -44,9 +44,13 @@ Each week has one archive named `GEOL0069-Week-NN.zip`. Its notebooks come from 
 * To build the ZIPs locally, place approved course files under `materials/weekNN/` as listed in `scripts/materials.yml`. Paths and exact file sizes in bytes are checked before packaging. Add entries deliberately and keep submissions, personal files and credentials out. The builder reuses unchanged ZIPs under `book/_build/html/downloads/`.
 * If you change a file’s contents while preserving the same size and timestamp, rebuild that archive from scratch. Test the archive and check its instructions after each update.
 * To serve prebuilt ZIPs externally, put their shared HTTPS base URL in `archive_base_url` in `book/course.yml`. Verify student access separately. Use a clean build directory when switching to remote hosting so old bundles are not uploaded.
-* A source-only checkout with neither local data nor a remote archive URL keeps the shared folder links. It omits the ZIP buttons. Configure the archive host before publishing the student site.
+* A source-only checkout with neither local data nor a remote archive URL keeps the shared folder links. It omits the ZIP buttons. The public site currently uses these Drive links. Keep the weekly archives local until a separate release is approved.
 
 The data manifest covers the public weekly examples, including IRIS toy data for Week 1, two Week 2 CNN models reused in Week 3, the RGB bands used in Week 4 and selected GPOD and SRAL tracks. Week 8 includes a prepared GPOD table. Retain the missing-file notice until the separate sea level CSV is available and verified.
+
+## Publication
+
+Changes to `main` go live at [the course website](https://cpomucl.github.io/GEOL0069-AI4EO-Book/) after the automated checks pass. Pull requests generate downloadable previews only. Review notebook outputs, sharing links and privacy before pushing any public branch.
 
 ## Build behaviour
 
