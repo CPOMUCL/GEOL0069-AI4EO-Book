@@ -1,0 +1,53 @@
+name: Course book
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: book-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Build and check the course
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.10'
+          cache: pip
+      - name: Install book dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build without running teaching code
+        run: |
+          set -o pipefail
+          python scripts/build.py 2>&1 | tee "$RUNNER_TEMP/course-build.log"
+          if grep -F ' ERROR:' "$RUNNER_TEMP/course-build.log"; then
+            exit 1
+          fi
+      - name: Check links and notebook sources
+        run: python scripts/check_links.py
+      - name: Save the reading preview
+        id: preview
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: GEOL0069-preview
+          path: |
+            book/_build/html/
+            !book/_build/html/_sources/
+            !book/_build/html/downloads/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Link to the preview
+        run: |
+          echo '[Download the preview](${{ steps.preview.outputs.artifact-url }}) and extract the ZIP. Open `intro.html` in a browser. The reading preview excludes the large student datasets.' >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,29 @@
+week01/01-preparation: Chapter 1:Preparation
+week01/02-iris: Chapter 1:IRIS
+week02/01-machine-learning: Chapter 1:ML
+week02/02-sea-ice: Chapter_1_Sea_ice_and_Lead_Classification
+week02/03-classifiers: Chapter_1_AI_Algorithms
+week03/01-data-access: Chapter 1:Fetching_Data
+week03/02-model-rollout: Chapter_1_rollout_3
+week03/03-forest-loss: Borneo_deforestation_monitoring_kmeans
+week04/01-colocation: Chapter1_Data_Colocating_S2_S3_3
+week04/02-clustering: Unit_2_Unsupervised_Learning_Methods_updated
+week05/01-regression: Chapter1_Regression
+week05/02-training-data: Creating_training_data_fromS3_S2-2
+week05/03-prediction: Chapter1_Regression_Part2_2425
+week06/01-alignment: Unit_1.1_Imagery_alignment_intro
+week06/02-sentinel-alignment: Unit_1.2_Imagery_alignment_application
+week06/03-paired-datasets: Creating_training_data_from_aligned_misaligned_imagery
+week06/04-melt-ponds: Regression_Application_MPF_aligned_misaligned_training_data
+week07/01-gaussian-processes: Chapter2_IntrotoGaussianProcesses
+week07/02-gpsat: Chapter_2_Intro_to_GPSat
+week08/01-along-track: Chapter_2_GPSat_along_track-3
+week08/02-sea-level: Chapter_2_SLA_GPSat_eddies
+week08/03-gpod: Chapter_2_SLA_GPSat_GPOD
+week08/04-eddies-data: Eddies_from_altimetry_part1-2
+week08/05-eddies-mapping: Eddies_from_altimetry_part2
+week09/01-explainability: Week9_XAI
+week09/02-waveforms: XAI_Part_2_fullwaveform_aligned
+week09/03-features: XAI_Part_2_characteristics
+week09/04-roughness: XAI_Part_2_characteristics_roughness
+week10/01-projects: final_assessment

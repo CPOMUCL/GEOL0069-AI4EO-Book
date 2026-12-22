@@ -1,0 +1,85 @@
+format: jb-book
+root: intro
+parts:
+- caption: Week 1 · Getting started
+  chapters:
+  - file: week01/01-preparation
+    title: Getting started with Colab
+  - file: week01/02-iris
+    title: Image segmentation with IRIS
+- caption: Week 2 · Supervised learning
+  chapters:
+  - file: week02/01-machine-learning
+    title: Introduction to machine learning
+  - file: week02/02-sea-ice
+    title: Sea ice and lead classification
+  - file: week02/03-classifiers
+    title: CNNs, random forests and vision transformers
+- caption: Week 3 · Satellite data and change
+  chapters:
+  - file: week03/01-data-access
+    title: Fetching Copernicus data
+  - file: week03/02-model-rollout
+    title: Predicting across a full image
+  - file: week03/03-forest-loss
+    title: Forest loss in Borneo
+- caption: Week 4 · Unsupervised learning
+  chapters:
+  - file: week04/01-colocation
+    title: Matching Sentinel-2 and Sentinel-3 observations
+  - file: week04/02-clustering
+    title: K-means and Gaussian mixtures
+- caption: Week 5 · Regression
+  chapters:
+  - file: week05/01-regression
+    title: Regression techniques
+  - file: week05/02-training-data
+    title: Creating training data from two satellites
+  - file: week05/03-prediction
+    title: Predicting sea ice concentration
+- caption: Week 6 · Image alignment
+  chapters:
+  - file: week06/01-alignment
+    title: Principles of image alignment
+  - file: week06/02-sentinel-alignment
+    title: Aligning Sentinel imagery
+  - file: week06/03-paired-datasets
+    title: Building aligned and misaligned datasets
+  - file: week06/04-melt-ponds
+    title: Predicting melt pond fraction
+- caption: Week 7 · Gaussian processes
+  chapters:
+  - file: week07/01-gaussian-processes
+    title: Gaussian processes
+  - file: week07/02-gpsat
+    title: Local GP models with GPSat
+- caption: Week 8 · Satellite altimetry
+  chapters:
+  - file: week08/01-along-track
+    title: Along-track interpolation
+  - file: week08/02-sea-level
+    title: Mapping sea level anomalies
+  - file: week08/03-gpod
+    title: Interpolating GPOD data
+  - file: week08/04-eddies-data
+    title: Ocean eddies I · Selecting observations
+  - file: week08/05-eddies-mapping
+    title: Ocean eddies II · Mapping height anomalies
+- caption: Week 9 · Explainable AI
+  chapters:
+  - file: week09/01-explainability
+    title: Feature importance
+  - file: week09/02-waveforms
+    title: Classifying full waveforms
+  - file: week09/03-features
+    title: Classifying waveform features
+  - file: week09/04-roughness
+    title: Estimating sea ice roughness
+- caption: Week 10 · Final project
+  chapters:
+  - file: week10/01-projects
+    title: Final project ideas
+- caption: Resources
+  chapters:
+  - file: references
+    title: References

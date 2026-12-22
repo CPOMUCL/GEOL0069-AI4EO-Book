@@ -1,0 +1,78 @@
+<section class="hero" aria-label="Course overview">
+ {% set slides = [('greenland','Greenland Sea','Aqua · MODIS','swirls-along-an-ice-highway-79521'),('week01','Bahamas','Landsat 7 · ETM+','ocean-sand-bahamas-2780'),('week04','Namib Desert','Landsat 8 · OLI','sandscapes-of-the-namib-desert-146138')] %}
+ {% for scene,place,sensor,slug in slides %}
+ <div class="scene {{ 'selected' if loop.first }}" data-label="{{ place }}" data-sensor="{{ sensor }}" data-url="https://science.nasa.gov/earth/earth-observatory/{{ slug }}/" style="background-image:url('{{ pathto('_static/scenes/'+scene+'.jpg',1) }}')"></div>
+ {% endfor %}
+ <div class="wrap hero-content">
+  <div class="eyebrow">University College London</div>
+  <h1>AI for Earth<br>Observation</h1>
+  <p>Learn to apply machine learning to satellite data, from classifying sea ice to mapping ocean eddies.</p>
+  <div class="actions">
+   <a href="{{ pathto(start) }}">{{ icon('book-open') }} Start learning</a>
+   <a href="#resources">{{ icon('folder-open') }} Course materials</a>
+  </div>
+  <div class="gallery">
+   <a target="_blank" rel="noopener" title="View image and credits at NASA Earth Observatory" href="https://science.nasa.gov/earth/earth-observatory/{{ slides[0][3] }}/">
+   {{ icon('satellite') }} <span aria-live="polite"><b>{{ slides[0][1] }}</b> <small>{{ slides[0][2] }}</small></span></a>
+   <div>{% for scene,place,sensor,slug in slides %}<button aria-label="Show {{ place }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"></button>{% endfor %}</div>
+  </div>
+ </div>
+</section>
+<section id="curriculum" class="wrap course">
+ <div class="heading">
+  <div><h2>Course curriculum</h2><p>{{ weeks|length }} weeks <span>·</span> {{ chapter_count }} notebooks</p></div>
+  <div class="switcher" role="group" aria-label="Curriculum layout">
+   <button aria-label="Grid layout" title="Grid layout" aria-pressed="true">{{ icon('border-all') }}</button>
+   <button aria-label="List layout" title="List layout" aria-pressed="false">{{ icon('list') }}</button>
+  </div>
+ </div>
+ <div class="cards">
+ {% for w in weeks %}
+  <section class="unit" id="{{ w.key }}">
+   <a class="cover" href="{{ pathto(w.chapters[0].file) }}" aria-label="Begin week {{ w.number }} — {{ w.name }}">
+    <img src="{{ pathto('_static/scenes/'+w.key+'.jpg',1) }}" alt="" {{ 'loading="lazy"' if loop.index > 3 }}>
+    <span>Week {{ w.number }}</span>
+   </a>
+   <div class="unit-info">
+    <h3><a href="{{ pathto(w.chapters[0].file) }}">{{ w.name }}</a></h3>
+    <p>{{ w.summary }}</p>
+   </div>
+   <ul>
+    {% for ch in w.chapters %}<li><a href="{{ pathto(ch.file) }}">{{ icon('file-lines') }}{{ ch.title }}</a></li>{% endfor %}
+   </ul>
+  </section>
+ {% endfor %}
+ </div>
+</section>
+<section id="resources"><div class="wrap resource-grid">
+ <div><h2>Course materials</h2>
+ {% if weeks[0].download %}
+ <p>Download one ZIP per week with the notebooks, teaching materials and sample data. Each lesson also links to the shared folder for additional files.</p>
+ {% else %}
+ <p>This preview links to the shared Drive folders. The student edition also offers a ZIP for each week.</p>
+ {% endif %}
+ <div class="folders">
+ {% for w in weeks %}
+  {% if w.download %}
+  <a href="{{ w.download if w.remote else pathto(w.download,1) }}" download aria-label="Download Week {{ w.number }} ZIP">{{ icon('download') }}<span>Week {{ w.number }}<small>ZIP{% if w.size %} · {{ w.size }}{% endif %}</small></span></a>
+  {% else %}
+  <a href="{{ w.materials }}" target="_blank" rel="noopener">{{ icon('folder') }} Week {{ w.number }}</a>
+  {% endif %}
+ {% endfor %}
+ </div>
+ </div>
+ {% if weeks[0].download %}
+ <div><h2>Using your own copy</h2>
+ <ol>
+  <li>Download the week’s ZIP and extract it on your computer. Read <strong>START-HERE.txt</strong> for lesson order and any additional requirements.</li>
+  <li>Upload the extracted folder to your own Google Drive. Keep its files together.</li>
+  <li>Open a numbered notebook from your Drive with Google Colaboratory. Adjust the example paths and save your results to Drive.</li>
+ </ol>
+ <a class="guide" href="{{ pathto(start) }}">Read the setup guide</a>
+ </div>
+ {% else %}
+ <div><h2>Reviewing the course</h2>
+ <p>Choose a lesson in the curriculum to read the current version. To suggest changes, edit the matching notebook in the course source folder. The Drive folders contain teaching examples and may include earlier notebooks.</p>
+ </div>
+ {% endif %}
+</div></section>

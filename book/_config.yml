@@ -1,0 +1,15 @@
+title: AI for Earth Observation
+author: Michel Tsamados and Weibin Chen
+execute:
+  execute_notebooks: 'off'
+only_build_toc_files: true
+bibtex_bibfiles:
+  - references.bib
+sphinx:
+  config:
+    templates_path: ['_templates']
+    bibtex_reference_style: author_year
+    html_show_sourcelink: false
+    html_copy_source: true
+    html_use_index: false
+    html_last_updated_fmt: null

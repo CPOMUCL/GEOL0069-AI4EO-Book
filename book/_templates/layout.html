@@ -1,0 +1,96 @@
+{% extends "!layout.html" %}
+{% set home = pagename == 'intro' %}
+{% set lesson = lessons.get(pagename) %}
+{% set start = weeks[0].chapters[0].file %}
+{% set project = weeks[-1].chapters[0].file %}
+{% macro icon(name) %}<i class="fa-solid fa-{{ name }}" aria-hidden="true"></i>{% endmacro %}
+{% block css %}
+<script>window.FontAwesomeConfig = {autoReplaceSvg:false,observeMutations:false};</script>
+{{ super() }}
+{% endblock %}
+{% block htmltitle %}<title>{% if lesson %}{{ lesson.title }} · {% elif not home %}{{ title|striptags }} · {% endif %}GEOL0069 · AI for Earth Observation</title>{% endblock %}
+{% block extrahead %}
+{{ super() }}
+<link rel="icon" href="{{ pathto('_static/mark.svg',1) }}">
+{% endblock %}
+{% block content %}
+<div id="pst-scroll-pixel-helper"></div><div class="sbt-scroll-pixel-helper"></div>
+<header class="mast">
+ <div class="wrap bar">
+  <a class="brand" href="{{ pathto('intro') }}"><img src="{{ pathto('_static/mark.svg',1) }}" alt="" width="42" height="42">GEOL0069</a>
+  <nav id="navigation" aria-label="Main">
+   <a href="{{ pathto('intro') }}" {{ 'aria-current="page"' if home }}>Overview</a>
+   <a href="{% if not home %}{{ pathto('intro') }}{% endif %}#curriculum" {{ 'aria-current="page"' if lesson and pagename != project }}>Curriculum</a>
+   <a href="{% if not home %}{{ pathto('intro') }}{% endif %}#resources">Resources</a>
+   <a href="{{ pathto(project) }}" {{ 'aria-current="page"' if pagename == project }}>Final project</a>
+  </nav>
+  <div class="tools">
+   <button type="button" class="find" aria-label="Search course">{{ icon('magnifying-glass') }} <span>Search course</span><kbd>/</kbd></button>
+   <button type="button" class="mode" aria-label="Toggle dark mode">{{ icon('moon') }}</button>
+   <button type="button" class="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="Menu">{{ icon('bars') }}</button>
+  </div>
+ </div>
+</header>
+<dialog id="lookup" aria-label="Find lessons">
+ <form id="course-search" action="{{ pathto('search') }}" role="search">
+  {{ icon('magnifying-glass') }}<input name="q" placeholder="Search the course" aria-label="Search terms" autocomplete="off" required>
+  <button class="close-dialog" type="button" aria-label="Close search">{{ icon('xmark') }}</button>
+ </form>
+ <div class="matches">{% for key, item in lessons.items() %}
+ <a href="{{ pathto(key) }}" data-topic="{{ item.week.name }}"><small>Week {{ item.week.number }}</small>{{ item.title }}</a>
+ {% endfor %}</div>
+ <button class="full-search" type="submit" form="course-search">Search all lesson text {{ icon('magnifying-glass') }}</button>
+</dialog>
+{% if home %}
+ <main id="main-content">{% include "home.html" %}</main>
+{% else %}
+ <main id="main-content" class="reading">
+  <aside class="weeks">
+   <details open><summary>Curriculum</summary>
+   {% for w in weeks %}
+   <details {{ 'open' if lesson and lesson.week.key == w.key }}>
+    <summary><small>{{ w.number }}</small>{{ w.name }}</summary>
+    {% for ch in w.chapters %}<a href="{{ pathto(ch.file) }}" {{ 'aria-current="page"' if ch.file == pagename }}>{{ ch.title }}</a>{% endfor %}
+   </details>
+   {% endfor %}
+   <a href="{{ pathto('references') }}">References</a>
+   </details>
+  </aside>
+  <div class="paper">
+   {% if lesson %}
+   <div class="eyebrow"><a href="{% if not home %}{{ pathto('intro') }}{% endif %}#{{ lesson.week.key }}">Week {{ lesson.week.number }}</a> / {{ lesson.week.name }}</div>
+   <h1>{{ lesson.title }}</h1>
+   {% set w = lesson.week %}
+   {% if not w.download and pagename == start %}
+   <p class="data-notice">This preview includes the student instructions below. Weekly ZIPs are available in the full build. Here you can browse the shared materials and review each notebook.</p>
+   {% endif %}
+   <div class="lesson-tools">
+    <a href="{{ w.materials }}" class="week-materials" target="_blank" rel="noopener">{{ icon('folder-open') }} Week materials</a>
+    {% if w.download %}
+    <a href="{{ w.download if w.remote else pathto(w.download,1) }}" class="week-download" download>{{ icon('download') }} Download Week {{ w.number }} <span>ZIP{% if w.size %} · {{ w.size }}{% endif %}</span></a>
+    {% endif %}
+   </div>
+   {% if w.download %}
+   <details class="help"><summary>What’s in this week’s ZIP?</summary>
+    <p>{{ 'All ' ~ w.chapters|length ~ ' notebooks for this week' if w.chapters|length > 1 else 'The project notebook' }} and supporting files. {{ w.note }}</p>
+    <p>Unzip once and upload the extracted folder to your own Drive. Start with START-HERE.txt.</p>
+   </details>
+   {% if pagename == 'week08/02-sea-level' %}<p class="data-notice">This exercise requires <code>all_data_20.csv</code>. It is missing from the shared materials and the ZIP.</p>{% endif %}
+   {% endif %}
+   {% endif %}
+   <article class="bd-article {{ 'lesson' if lesson }}">{% if pagename == 'search' %}
+    <h1>Search the course</h1>
+    <form class="search-page" action="search.html" role="search"><input type="search" name="q" aria-label="Search the course" required><button type="submit">Search</button></form>
+    <div id="search-results" aria-live="polite"></div>
+   {% else %}{{ self.body() }}{% endif %}</article>
+   <nav class="paging" aria-label="Adjacent chapters">
+   {% if prev %}<a href="{{ prev.link }}"><small>Previous</small>{{ prev.title }}</a>{% endif %}
+   {% if next %}<a href="{{ next.link }}"><small>Next</small>{{ next.title }}</a>{% endif %}
+   </nav>
+  </div>
+  <aside class="outline">{% if display_toc %}<strong>On this page</strong>{{ generate_toc_html() }}{% endif %}</aside>
+ </main>
+{% endif %}
+<footer class="end"><div class="wrap"><span>GEOL0069 · University College London</span><span>Michel Tsamados &amp; Weibin Chen</span><a href="{{ pathto('references') }}">References</a></div></footer>
+{% endblock %}
+{% block footer %}{% endblock %}

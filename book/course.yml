@@ -1,0 +1,53 @@
+archive_base_url: null
+weeks:
+  week01:
+    summary: Set up Colab and use IRIS to label sea ice in satellite imagery.
+    materials: https://drive.google.com/drive/folders/1CmYglA5sbcYFLCUiA6iJQ7eiH8EWvl9p
+    note: Use the data folder with IRIS. It contains config.json and five OLCI image tiles. IRIS runs separately
+      in Docker.
+  week02:
+    summary: Train and compare three classifiers for sea ice and open water.
+    materials: https://drive.google.com/drive/folders/1fZZwRvLIjVG0Wr0KoAgqBBfcjXGfY2ji
+    note: Includes a sample tile, mask, balanced arrays and CNN models. For the manual labelling exercise, use
+      the image and matching mask you prepared in Week 1. Check the filenames before training.
+  week03:
+    summary: Find satellite scenes, apply a model and measure forest loss in Borneo.
+    materials: https://drive.google.com/drive/folders/1Kq5HPg8WDCHF11iRwxGM2a_G5w1fQm1N
+    note: Includes five image tiles and two example CNN models from Week 2. Bring your trained random forest
+      and ViT for those comparisons. Full-scene retrieval and Earth Engine exercises require your own accounts.
+  week04:
+    summary: Match observations in space and time, then group unlabelled pixels and waveforms.
+    materials: https://drive.google.com/drive/folders/1wqOS8cscA6sD48-0K-Y-d3JBt9D88_3A
+    note: Includes the three Sentinel-2 RGB bands and Sentinel-3 measurements for clustering. Use Copernicus
+      for new scenes and metadata queries.
+  week05:
+    summary: Combine Sentinel-2 labels with Sentinel-3 reflectance to estimate sea ice concentration.
+    materials: https://drive.google.com/drive/folders/16hr6Ewe0W6qxI5C9jfldbVFGHC61McNi
+    note: Includes the zoomed Sentinel-2 and Sentinel-3 arrays. Create s3_ML_dataset.npz in the second notebook
+      before starting the third. Full scenes are available in the shared folder.
+  week06:
+    summary: Measure image shifts and test how they affect estimates of melt pond fraction.
+    materials: https://drive.google.com/drive/folders/1ifMQBqGcYPMIiyb14O3nCD1_Z4Q3ydQs
+    note: Includes example imagery, melt pond fractions, interpolated data and SEA-RAFT weights. Run the paired-datasets
+      notebook to generate the aligned training set.
+  week07:
+    summary: Model spatial uncertainty and fit local Gaussian processes with GPSat.
+    materials: https://drive.google.com/drive/folders/193KF5MxUesrBd5CQ_pmFPXjPFMNwzzTz
+    note: Includes a small GPOD track sample. The GPSat examples use the example files supplied with GPSat when
+      you install it.
+  week08:
+    summary: Interpolate sea level measurements and map ocean eddies.
+    materials: https://drive.google.com/drive/folders/1AP3-h0FbFGRd4pl1YQdGVhxjHbFGRdX2
+    note: Includes sample tracks, eddy observations for 18 January 2019 and the prepared GPOD table. Keep the
+      supplied CSV separate from sample-run outputs. The sea level mapping lesson also requires all_data_20.csv,
+      which is missing from the shared folder.
+  week09:
+    summary: Find out which parts of a radar waveform influence a model’s predictions.
+    materials: https://drive.google.com/drive/folders/1aCgBO6GjZCLijW_8irw2L0dxoT-VIMvd
+    note: Includes s3_ML_dataset.npz and the matched waveform table. Use the supplied table for the classification
+      and roughness exercises.
+  week10:
+    summary: Explore eleven ideas for an independent Earth observation project.
+    materials: https://drive.google.com/drive/folders/1cjBi9p_HF7V4GnHPMuhIwXxp3HO0i5Fk
+    note: Includes the project brief and two sea ice samples. Select any additional data and models for your
+      chosen project from the shared folder or the sources in the brief.
